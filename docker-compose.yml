@@ -1,0 +1,11 @@
+services:
+  discord-bot:
+    build: .
+    container_name: funpay-discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /opt/FunPayRentBot/data:/data
+    environment:
+      DB_PATH: /data/rentals.db
